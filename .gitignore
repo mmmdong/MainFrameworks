@@ -139,3 +139,7 @@ crashlytics-build.properties
 .omc
 AGENTS.md
 *.bat
+
+# Local AI agent docs (not shared)
+AGENTS.md
+AGENTS.md.meta
