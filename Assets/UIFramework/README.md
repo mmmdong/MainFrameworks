@@ -7,12 +7,12 @@ Unity용 Passive View MVP UI 프레임워크입니다.
 - UniTask 기반 Navigator가 화면 스택과 모달 팝업 스택을 관리하고, 팝업 결과를 `await`로 돌려줍니다.
 - `ReactiveList<T>`를 GPM InfiniteScroll에 연결합니다.
 
-- **버전:** 0.2.0
+- **버전:** 0.2.1
 - **Unity:** 6000.3.29f1
 
 ## 패키지 구성
 
-`UIFramework.unitypackage` 하나에 프레임워크와 필요한 서드파티 플러그인이 모두 들어 있습니다.
+`UIFramework_<버전>.unitypackage`(예: `UIFramework_0.2.1.unitypackage`) 하나에 프레임워크와 필요한 서드파티 플러그인이 모두 들어 있습니다.
 
 | 경로 | 내용 |
 |---|---|
@@ -20,6 +20,7 @@ Unity용 Passive View MVP UI 프레임워크입니다.
 | `Assets/Plugins/UniTask/` | UniTask |
 | `Assets/Plugins/R3.Unity/` | R3 Unity 확장 (`R3.Unity`) |
 | `Assets/Plugins/VContainer/` | VContainer |
+| `Assets/Plugins/MCPForUnity/` | MCP for Unity (AI 도구와 Unity 에디터를 잇는 에디터 도구) |
 | `Assets/Packages/` | R3 코어 DLL과 의존 DLL (NuGet 패키지에서 가져옴) |
 | `Assets/GPM/` | NHN GPM Common, CacheStorage, UI |
 
@@ -36,6 +37,7 @@ Unity용 Passive View MVP UI 프레임워크입니다.
 | `System.Runtime.CompilerServices.Unsafe` (NuGet) | 6.0.0 | `Assets/Packages/` | MIT | https://www.nuget.org/packages/System.Runtime.CompilerServices.Unsafe |
 | `System.Threading.Channels` (NuGet) | 8.0.0 | `Assets/Packages/` | MIT | https://www.nuget.org/packages/System.Threading.Channels |
 | `jp.hadashikick.vcontainer` | 1.19.0 | `Assets/Plugins/VContainer` | MIT | https://github.com/hadashiA/VContainer |
+| `com.coplaydev.unity-mcp` (MCP for Unity) | 10.3.0 | `Assets/Plugins/MCPForUnity` | MIT | https://github.com/CoplayDev/unity-mcp |
 | GPM UI | 2.11.0 | `Assets/GPM/UI` | MPL-2.0 | https://github.com/nhn/gpm.unity |
 | GPM Common | 2.4.0 | `Assets/GPM/Common` | MPL-2.0 | https://github.com/nhn/gpm.unity |
 | GPM CacheStorage | 1.4.0 | `Assets/GPM/CacheStorage` | MPL-2.0 | https://github.com/nhn/gpm.unity |
@@ -51,15 +53,16 @@ Unity 공식 패키지는 `.unitypackage`에 넣을 수 없습니다. Package Ma
 |---|---|---|
 | `com.unity.inputsystem` | 1.20.1 | Package Manager › Unity Registry |
 | `com.unity.ugui` | 2.0.0 | Package Manager › Unity Registry (새 프로젝트에는 보통 이미 들어 있음) |
+| `com.unity.nuget.newtonsoft-json` | 3.2.2 | Package Manager › + › Install package by name… (MCP for Unity에 필요) |
 
 **Player Settings › Active Input Handling**을 *Input System Package*(또는 *Both*)로 설정하세요.
 
 ## 설치
 
 1. 위의 Unity 공식 패키지를 설치하고 Active Input Handling을 설정합니다.
-2. **Assets › Import Package › Custom Package…**에서 `UIFramework.unitypackage`를 엽니다.
+2. **Assets › Import Package › Custom Package…**에서 `UIFramework_<버전>.unitypackage`를 엽니다.
 3. 가져오기 창에서 **이미 프로젝트에 있는 플러그인 폴더는 체크를 해제**하고 Import합니다.
-   - UniTask, R3, VContainer를 이미 **Package Manager(UPM)로 설치**했다면, `Assets/Plugins/UniTask`, `Assets/Plugins/R3.Unity`, `Assets/Plugins/VContainer`의 체크를 반드시 해제하세요. 같은 어셈블리가 두 번 생겨 컴파일 오류가 납니다.
+   - UniTask, R3, VContainer, MCP for Unity를 이미 **Package Manager(UPM)로 설치**했다면, `Assets/Plugins/UniTask`, `Assets/Plugins/R3.Unity`, `Assets/Plugins/VContainer`, `Assets/Plugins/MCPForUnity`의 체크를 반드시 해제하세요. 같은 어셈블리가 두 번 생겨 컴파일 오류가 납니다.
    - R3 NuGet DLL을 이미 NuGetForUnity 등으로 설치했다면 `Assets/Packages`의 체크를 해제하세요.
    - GPM이 이미 `Assets/GPM`에 있으면 같은 GUID라 덮어써집니다. 버전이 다르면 체크를 해제하세요.
 4. 컴파일이 끝나면 `Assets/UIFramework/Samples/InventoryDemo.unity`를 열어 Play로 확인합니다.
@@ -124,10 +127,13 @@ await navigator.BackAsync(); // 맨 위 팝업부터 닫고, 그다음 화면을
 - **입력:** **Player Settings › Active Input Handling**을 *Input System Package*(또는 *Both*)로 설정하고, `EventSystem`에는 `InputSystemUIInputModule`을 쓰세요.
 - **VContainer와 UniTask:** VContainer의 UniTask 연동(`IAsyncStartable` 등, `VCONTAINER_UNITASK_INTEGRATION`)은 UniTask가 Package Manager 패키지일 때만 켜집니다. 이 패키지처럼 UniTask가 `Assets/Plugins`에 있으면 꺼집니다. UIFramework는 이 기능을 쓰지 않습니다. 필요하면 UniTask를 Package Manager로 설치하고, 가져올 때 `Assets/Plugins/UniTask`의 체크를 해제하세요.
 - **VContainer 스크립트 템플릿:** 새로 만든 `*LifetimeScope.cs` 파일(`.meta`가 아직 없는 파일)은 VContainer의 ScriptTemplateModifier가 템플릿으로 덮어씁니다. `.meta`와 함께 복사하거나 가져오세요(`.unitypackage`로 가져오면 함께 들어옵니다). 또는 `VContainerSettings` 에셋의 `DisableScriptModifier`를 켜세요.
-- **Unity MCP:** Unity MCP(MCP for Unity)는 개발할 때만 썼습니다. UIFramework는 MCP에 의존하지 않습니다.
+- **MCP for Unity:** Claude Code, Cursor 같은 AI 도구가 Unity 에디터를 다루게 해 주는 도구입니다. 서버는 **Window › MCP for Unity**에서 시작합니다. UIFramework는 MCP에 의존하지 않으므로, 쓰지 않으면 가져올 때 `Assets/Plugins/MCPForUnity`의 체크를 해제해도 됩니다. 이 경우 Newtonsoft Json도 설치할 필요가 없습니다.
 
 ## 변경 이력 (Changelog)
 
+- **0.2.1**
+  - MCP for Unity 10.3.0 동봉(원본 MIT 라이선스 포함). 필요한 Unity 패키지에 `com.unity.nuget.newtonsoft-json`을 추가했습니다.
+  - 릴리즈 파일 이름을 `UIFramework_<버전>.unitypackage`로 고정했습니다.
 - **0.2.0**
   - 서드파티 플러그인 동봉: UniTask, R3(Unity 확장 + NuGet DLL), VContainer, GPM. 각 원본 라이선스를 함께 넣었습니다.
   - 문서를 한국어로 바꾸고, 가져오기 안내(이미 설치된 플러그인은 체크 해제)를 추가했습니다.
