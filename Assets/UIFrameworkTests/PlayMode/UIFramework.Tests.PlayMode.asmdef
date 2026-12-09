@@ -1,0 +1,32 @@
+{
+    "name": "UIFramework.Tests.PlayMode",
+    "rootNamespace": "UIFramework.Tests",
+    "references": [
+        "UIFramework",
+        "UIFramework.InfiniteScroll",
+        "UIFramework.Samples",
+        "UniTask",
+        "VContainer",
+        "gpm_ui",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "R3.dll",
+        "Microsoft.Bcl.TimeProvider.dll",
+        "Microsoft.Bcl.AsyncInterfaces.dll",
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
