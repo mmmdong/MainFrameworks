@@ -8,12 +8,12 @@ Unity용 Passive View MVP UI 프레임워크입니다.
 - `ReactiveList<T>`를 GPM InfiniteScroll에 연결합니다.
 - StatefulUI의 `StatefulComponent`로 View를 구현할 수 있도록 Role 기반 확장 메서드를 제공합니다.
 
-- **버전:** 0.2.2
+- **버전:** 0.3.0
 - **Unity:** 6000.3.29f1
 
 ## 패키지 구성
 
-`UIFramework_<버전>.unitypackage`(예: `UIFramework_0.2.2.unitypackage`) 하나에 프레임워크와 필요한 서드파티 플러그인이 모두 들어 있습니다.
+`UIFramework_<버전>.unitypackage`(예: `UIFramework_0.3.0.unitypackage`) 하나에 프레임워크와 필요한 서드파티 플러그인이 모두 들어 있습니다.
 
 | 경로 | 내용 |
 |---|---|
@@ -174,7 +174,7 @@ public void SetName(string name) => stateful.SetTextByRole(1, name);            
 
 ## 변경 이력 (Changelog)
 
-- **Unreleased**
+- **0.3.0**
   - `UIFramework.StatefulUI` 어댑터를 추가했습니다: `StatefulComponent`용 Role 기반 확장 메서드(`int`/enum, R3 클릭·토글 스트림, 텍스트·이미지 설정, `SetStateAsync`).
   - 샘플: 아이템 상세 팝업을 `StatefulComponent`로 다시 구현했습니다(즐겨찾기 별 State, Presenter 변경 없음). 인벤토리 Add에 UI Particle 버스트를 추가했습니다.
   - `IInventoryScreenView`에 `PlayAddEffect()`를 추가했습니다.
