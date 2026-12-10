@@ -21,6 +21,22 @@ namespace UIFramework.Tests
         public void ClickOpenInventory() => openInventory.OnNext(Unit.Default);
     }
 
+    /// <summary>Plain fake: Add is driven by the test; records ScrollTo/PlayAddEffect calls.</summary>
+    public sealed class FakeInventoryScreenView : IInventoryScreenView
+    {
+        readonly Subject<Unit> add = new Subject<Unit>();
+        public readonly List<int> ScrolledTo = new List<int>();
+        public int AddEffects;
+
+        public Observable<Unit> AddClicked => add;
+        public Observable<Unit> RemoveClicked => Observable.Never<Unit>();
+        public Observable<(int Index, ItemData Item)> ItemClicked => Observable.Never<(int Index, ItemData Item)>();
+        public IDisposable BindItems(ReactiveList<ItemData> items) => Disposable.Empty;
+        public void ScrollTo(int index) => ScrolledTo.Add(index);
+        public void PlayAddEffect() => AddEffects++;
+        public void ClickAdd() => add.OnNext(Unit.Default);
+    }
+
     public sealed class Counter
     {
         public int Constructed, Initialized, Clicks, Disposed;

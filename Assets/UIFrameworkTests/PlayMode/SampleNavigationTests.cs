@@ -104,7 +104,14 @@ namespace UIFramework.Tests
 
             var first = nav.ShowPopupAsync<IItemDetailPopupView, ItemData, Unit>(itemA);
             var viewA = layers.Popups.GetComponentInChildren<ItemDetailPopupView>();
-            PlayModeRig.Find<Toggle>("FavoriteToggle").isOn = true;
+            var star = viewA.transform.Find("Panel/FavoriteStar").gameObject; // StatefulUI Favorite/NotFavorite states
+            Assert.AreEqual(itemA.Favorite, star.activeSelf, "star shows A's model value");
+            var toggleA = PlayModeRig.Find<Toggle>("FavoriteToggle");
+            toggleA.isOn = true;
+            Assert.IsTrue(star.activeSelf, "star follows the toggle on");
+            toggleA.isOn = false;
+            Assert.IsFalse(star.activeSelf, "star follows the toggle off");
+            toggleA.isOn = true;
             Assert.IsTrue(model.Items[0].Favorite, "toggle reached the model for A");
             Assert.IsTrue(await nav.BackAsync());
             await first;
@@ -112,8 +119,10 @@ namespace UIFramework.Tests
             var second = nav.ShowPopupAsync<IItemDetailPopupView, ItemData, Unit>(itemB);
             Assert.AreSame(viewA, layers.Popups.GetComponentInChildren<ItemDetailPopupView>(), "same pooled instance");
             Assert.AreEqual(itemB.Name, PlayModeRig.Find<Text>("NameText").text);
+            Assert.AreEqual("Quantity: " + itemB.Quantity, PlayModeRig.Find<Text>("QuantityText").text);
             var toggle = PlayModeRig.Find<Toggle>("FavoriteToggle");
             Assert.IsFalse(toggle.isOn, "no leftover toggle state");
+            Assert.IsFalse(star.activeSelf, "no leftover star state");
 
             var changes = new List<ListChange<ItemData>>();
             using (model.Items.Changes.Subscribe(changes.Add))

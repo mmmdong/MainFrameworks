@@ -10,6 +10,7 @@
         "gpm_ui",
         "Unity.InputSystem",
         "UnityEngine.UI",
+        "Coffee.UIParticle",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

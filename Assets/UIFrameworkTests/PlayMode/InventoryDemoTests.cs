@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Coffee.UIExtensions;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using UIFramework.Samples;
@@ -71,7 +73,11 @@ namespace UIFramework.Tests
             Assert.That(inventory.GetComponentsInChildren<ListItem>(true).Length, Is.InRange(1, 99), "only viewport items are instantiated");
             Assert.AreEqual(1000, model.Items.Count);
 
+            // Asserted synchronously: UIParticleRenderer stops the short burst a few frames later.
+            var addEffect = inventory.GetComponentInChildren<UIParticle>(true).particles.Single();
+            Assert.IsTrue(addEffect.isStopped, "Add burst idle before the click");
             PlayModeRig.Click("AddButton");
+            Assert.IsFalse(addEffect.isStopped, "Add click -> presenter -> PlayAddEffect -> UIParticle.Play");
             await Frames();
             Assert.AreEqual(1001, model.Items.Count);
             PlayModeRig.Click("RemoveButton");

@@ -50,6 +50,21 @@ namespace UIFramework.Tests
             Assert.AreEqual(1, rig.Loader.Requested.Count, "no navigation after Dispose");
         }
 
+        [Test]
+        public void InventoryScreenPresenter_Add_ScrollsToNewItemAndPlaysEffectOnce()
+        {
+            var view = new FakeInventoryScreenView();
+            var model = new InventoryModel();
+            var presenter = new InventoryScreenPresenter(view, model, rig.Navigator);
+            presenter.Initialize();
+
+            view.ClickAdd();
+
+            Assert.AreEqual(1, view.AddEffects);
+            CollectionAssert.AreEqual(new[] { model.Items.Count - 1 }, view.ScrolledTo);
+            presenter.Dispose();
+        }
+
         [UnityTest]
         public IEnumerator ConfirmPopup_Yes_ReturnsTrue() => UniTask.ToCoroutine(async () =>
         {
